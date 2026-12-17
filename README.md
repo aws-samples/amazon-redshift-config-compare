@@ -1,3 +1,12 @@
+> [!IMPORTANT]
+> **This repository is deprecated and will be archived on January 5, 2027.**
+> The utility has moved to [Redshift Test Drive](https://github.com/aws/redshift-test-drive), under [`tools/NodeConfigCompare`](https://github.com/aws/redshift-test-drive/tree/main/tools/NodeConfigCompare). This repository gets no further updates.
+>
+> Stacks you already deployed are not changed by the archive. Their extract and replay steps install SimpleReplay from [amazon-redshift-utils](https://github.com/awslabs/amazon-redshift-utils), which is deprecated as well and will be removed there on January 5, 2027. After that date those steps stop running.
+>
+> Open questions or problems as [Test Drive issues](https://github.com/aws/redshift-test-drive/issues).
+
+
 # Amazon Redshift Node Configuration Comparison utility
 
 ### ** Note: This readme walks you through the latest version of this utility which now supports Redshift Serverless to test your workload for performance.If you want to either explore different Redshift Serverless configurations or combination of Redshift Provisioned and Serverless configurations based on your workload, please follow instructions in this readme. If you are still using the previous version which only supports provisioned clusters, please refer to this [readme](https://github.com/aws-samples/amazon-redshift-config-compare/blob/main/README-v1.md) **
@@ -134,6 +143,9 @@ Here is a sample configuration JSON file, used to implement this example use-cas
 **Please Note:** Make sure to use same Amazon S3 bucket to store all your configurations for this testing. For example, we used Amazon S3 bucket node-config-compare-bucket to store all configuration scripts. After populating all parameters in this JSON file, please save this JSON file in the same Amazon S3 bucket in your AWS Account.
 
 ## Deployment using AWS CloudFormation
+
+> [!IMPORTANT]
+> This utility has moved to [Redshift Test Drive](https://github.com/aws/redshift-test-drive). To deploy it, see [Deployment using AWS CloudFormation](https://github.com/aws/redshift-test-drive/blob/main/tools/NodeConfigCompare/README.md#deployment-using-aws-cloudformation) there.
 
 Once the configuration JSON file is saved in an Amazon S3 bucket, you may use [this AWS CloudFormation template](https://console.aws.amazon.com/cloudformation/home?#/stacks/new?stackName=redshift-node-config-comparison&templateURL=https://amazon-redshift-node-config-compare.s3.amazonaws.com/cfn/redshift_node_config_compare_v2.yaml) to deploy this solution.This template provisions the required AWS Resources except the Amazon Redshift provisioned clusters and/or Serverless workgroups, which gets created in the subsequent step by an AWS Step Functions state machine. This template requires you to provide the following parameters:
 
